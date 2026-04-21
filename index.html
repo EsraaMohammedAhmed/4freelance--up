@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance-Up | منصة نجاح الفريلانسر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/*========== RESET & ROOT ==========*/
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#6C5CE7;--primary-light:#a29bfe;--primary-bg:rgba(108,92,231,.07);
+  --secondary:#00b894;--secondary-light:#55efc4;--secondary-bg:rgba(0,184,148,.08);
+  --accent:#fdcb6e;--accent-dark:#e17055;
+  --bg:#f5f6fa;--bg-card:#ffffff;--bg-sidebar:#ffffff;
+  --text:#2d3436;--text-light:#636e72;--text-muted:#b2bec3;
+  --border:#e9ecef;--border-light:#f1f3f5;
+  --success:#00b894;--warning:#fdcb6e;--danger:#e17055;--info:#74b9ff;
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-lg:0 8px 30px rgba(0,0,0,.1);
+  --radius:16px;--radius-sm:10px;--radius-xs:8px;
+  --sidebar-w:260px;--header-h:70px;
+  --transition:all .3s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;min-height:100vh}
+::selection{background:var(--primary);color:#fff}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:inherit}
+input,textarea,select{font-family:inherit;border:1.5px solid var(--border);border-radius:var(--radius-xs);padding:10px 14px;background:#fff;color:var(--text);outline:none;transition:var(--transition);width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-bg)}
+textarea{resize:vertical;min-height:100px}
+
+/*========== SCROLLBAR ==========*/
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:10px}
+
+/*========== LAYOUT ==========*/
+.app{display:flex;min-height:100vh}
+
+/*========== SIDEBAR ==========*/
+.sidebar{
+  position:fixed;right:0;top:0;bottom:0;width:var(--sidebar-w);
+  background:var(--bg-sidebar);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;
+  transition:transform .3s ease;
+  overflow-y:auto;
+}
+.sidebar-header{padding:20px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-light)}
+.sidebar-logo{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:900}
+.sidebar-brand h2{font-size:17px;font-weight:800;color:var(--primary)}
+.sidebar-brand span{font-size:11px;color:var(--text-muted);display:block;margin-top:-2px}
+
+.sidebar-nav{flex:1;padding:16px 12px}
+.nav-section{margin-bottom:8px}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:8px 14px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;
+  border-radius:var(--radius-sm);color:var(--text-light);
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:var(--transition);margin-bottom:2px;
+}
+.nav-item:hover{background:var(--primary-bg);color:var(--primary)}
+.nav-item.active{background:var(--primary-bg);color:var(--primary)}
+.nav-item i{width:20px;text-align:center;font-size:16px}
+.nav-item .badge{margin-right:auto;margin-left:0;background:var(--danger);color:#fff;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700}
+
+.sidebar-footer{padding:16px;border-top:1px solid var(--border-light)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius-sm);background:var(--bg);cursor:pointer}
+.user-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--secondary),var(--secondary-light));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
+.user-info h4{font-size:13px;font-weight:700}
+.user-info span{font-size:11px;color:var(--text-muted)}
+
+/*========== MAIN CONTENT ==========*/
+.main{margin-right:var(--sidebar-w);flex:1;min-height:100vh}
+
+/*========== HEADER ==========*/
+.header{
+  height:var(--header-h);background:var(--bg-card);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;position:sticky;top:0;z-index:50;
+}
+.header-right{display:flex;align-items:center;gap:16px}
+.search-box{position:relative;width:320px}
+.search-box input{padding-right:40px;background:var(--bg);border:none;border-radius:30px;height:42px}
+.search-box i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-btn{width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:17px;position:relative;transition:var(--transition)}
+.header-btn:hover{background:var(--primary-bg);color:var(--primary)}
+.header-btn .dot{position:absolute;top:8px;left:8px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--bg-card)}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:12px;background:var(--bg);align-items:center;justify-content:center;color:var(--text-light);font-size:18px}
+
+/*========== PAGE CONTENT ==========*/
+.page-content{padding:28px 30px}
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:24px;font-weight:800;margin-bottom:4px}
+.page-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:24px}
+
+/*========== CARDS ==========*/
+.card{background:var(--bg-card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border-light);transition:var(--transition)}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:16px;font-weight:700}
+.card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+
+/*========== STATS GRID ==========*/
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-bottom:24px}
+.stat-card{display:flex;align-items:center;gap:16px}
+.stat-card .card-icon{flex-shrink:0}
+.stat-value{font-size:26px;font-weight:800;line-height:1.1}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:2px}
+.stat-change{font-size:11px;font-weight:700;margin-top:2px}
+.stat-change.up{color:var(--success)}
+.stat-change.down{color:var(--danger)}
+
+/*========== GRID ==========*/
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}
+
+/*========== BUTTONS ==========*/
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--radius-xs);font-size:14px;font-weight:700;transition:var(--transition)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#5a4bd4;transform:translateY(-1px);box-shadow:0 4px 15px rgba(108,92,231,.35)}
+.btn-secondary{background:var(--secondary);color:#fff}
+.btn-secondary:hover{background:#00a381}
+.btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-ghost{background:var(--bg);color:var(--text-light)}
+.btn-ghost:hover{background:var(--border)}
+.btn-sm{padding:7px 14px;font-size:12px;border-radius:var(--radius-xs)}
+.btn-lg{padding:14px 30px;font-size:16px;border-radius:var(--radius-sm)}
+.btn-full{width:100%;justify-content:center}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{opacity:.9}
+
+/*========== TABLE ==========*/
+.table-wrap{overflow-x:auto;border-radius:var(--radius-sm)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg);font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;padding:12px 16px;text-align:right}
+td{padding:14px 16px;border-bottom:1px solid var(--border-light);font-size:14px}
+tr:hover td{background:rgba(108,92,231,.02)}
+
+/*========== TAGS & BADGES ==========*/
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.tag-primary{background:var(--primary-bg);color:var(--primary)}
+.tag-success{background:var(--secondary-bg);color:var(--secondary)}
+.tag-warning{background:rgba(253,203,110,.15);color:#e67e22}
+.tag-danger{background:rgba(225,112,85,.1);color:var(--danger)}
+.tag-info{background:rgba(116,185,255,.1);color:#0984e3}
+
+/*========== HEALTH SCORE CIRCLE ==========*/
+.health-circle{position:relative;width:180px;height:180px;margin:0 auto}
+.health-circle svg{transform:rotate(-90deg)}
+.health-circle .score{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.health-circle .score-val{font-size:42px;font-weight:900;line-height:1}
+.health-circle .score-label{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+/*========== PROGRESS ==========*/
+.progress{height:8px;background:var(--bg);border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;border-radius:10px;transition:width .6s ease}
+
+/*========== CHAT ==========*/
+.chat-container{display:flex;flex-direction:column;height:500px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat-msg{max-width:80%;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.7}
+.chat-msg.user{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+.chat-msg.bot{background:var(--bg);color:var(--text);align-self:flex-start;border-bottom-right-radius:4px}
+.chat-msg .msg-time{font-size:10px;opacity:.6;margin-top:4px;display:block}
+.chat-input{display:flex;gap:10px;padding:14px;border-top:1px solid var(--border);background:var(--bg-card)}
+.chat-input input{flex:1;border-radius:30px;height:44px}
+.chat-input button{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;font-size:18px;flex-shrink:0}
+
+/*========== OPPORTUNITY CARD ==========*/
+.opp-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;transition:var(--transition);background:#fff}
+.opp-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow)}
+.opp-card .opp-platform{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.opp-card .opp-title{font-size:15px;font-weight:700;margin:6px 0;line-height:1.5}
+.opp-card .opp-budget{font-size:18px;font-weight:800;color:var(--primary)}
+.opp-card .opp-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.opp-card .opp-meta{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--text-muted)}
+
+/*========== TABS ==========*/
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:var(--radius-sm);padding:4px;margin-bottom:20px;overflow-x:auto}
+.tab{padding:10px 20px;border-radius:var(--radius-xs);font-size:13px;font-weight:700;color:var(--text-muted);cursor:pointer;transition:var(--transition);white-space:nowrap}
+.tab.active{background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tab:hover:not(.active){color:var(--text)}
+
+/*========== FORM ==========*/
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/*========== MODAL ==========*/
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:var(--radius);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.modal-header h3{font-size:18px;font-weight:800}
+.modal-close{width:36px;height:36px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;cursor:pointer}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+
+/*========== LEADERBOARD ==========*/
+.leader-item{display:flex;align-items:center;gap:14px;padding:14px;border-bottom:1px solid var(--border-light)}
+.leader-rank{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--bg);color:var(--text-muted)}
+.leader-rank.gold{background:linear-gradient(135deg,#f5a623,#fdcb6e);color:#fff}
+.leader-rank.silver{background:linear-gradient(135deg,#b2bec3,#dfe6e9);color:#fff}
+.leader-rank.bronze{background:linear-gradient(135deg,#e17055,#fab1a0);color:#fff}
+.leader-avatar{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
+.leader-info{flex:1}
+.leader-info h4{font-size:14px;font-weight:700}
+.leader-info span{font-size:12px;color:var(--text-muted)}
+.leader-score{font-size:18px;font-weight:800;color:var(--primary)}
+
+/*========== TOAST ==========*/
+.toast-container{position:fixed;top:20px;left:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:var(--radius-sm);background:#fff;box-shadow:var(--shadow-lg);min-width:300px;transform:translateX(-120%);transition:transform .4s ease;font-size:13px;font-weight:600}
+.toast.show{transform:translateX(0)}
+.toast-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.toast.success .toast-icon{background:var(--secondary-bg);color:var(--secondary)}
+.toast.warning .toast-icon{background:rgba(253,203,110,.15);color:#e67e22}
+.toast.error .toast-icon{background:rgba(225,112,85,.1);color:var(--danger)}
+.toast.info .toast-icon{background:rgba(116,185,255,.1);color:#0984e3}
+
+/*========== EMPTY STATE ==========*/
+.empty-state{text-align:center;padding:60px 20px}
+.empty-state i{font-size:60px;color:var(--border);margin-bottom:16px}
+.empty-state h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.empty-state p{font-size:14px;color:var(--text-muted);margin-bottom:20px}
+
+/*========== TIMELINE ==========*/
+.timeline{position:relative;padding-right:30px}
+.timeline::before{content:'';position:absolute;right:10px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:24px;padding-right:30px}
+.timeline-item::before{content:'';position:absolute;right:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid var(--primary-bg)}
+.timeline-item.done::before{background:var(--success)}
+.timeline-item .tl-time{font-size:11px;color:var(--text-muted);font-weight:700}
+.timeline-item .tl-title{font-size:14px;font-weight:700;margin:4px 0 2px}
+.timeline-item .tl-desc{font-size:13px;color:var(--text-light)}
+
+/*========== KANBAN ==========*/
+.kanban{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kanban-col{background:var(--bg);border-radius:var(--radius-sm);padding:14px}
+.kanban-col-title{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.kanban-col-title .count{background:var(--border);border-radius:20px;padding:2px 8px;font-size:11px}
+.kanban-card{background:#fff;border-radius:var(--radius-xs);padding:14px;margin-bottom:10px;border:1px solid var(--border-light);cursor:grab;transition:var(--transition)}
+.kanban-card:hover{box-shadow:var(--shadow);border-color:var(--primary-light)}
+.kanban-card h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.kanban-card p{font-size:12px;color:var(--text-muted)}
+
+/*========== NOTIFICATION PANEL ==========*/
+.notif-panel{position:fixed;left:0;top:0;bottom:0;width:380px;background:#fff;box-shadow:var(--shadow-lg);z-index:200;transform:translateX(-110%);transition:transform .3s ease;display:flex;flex-direction:column}
+.notif-panel.open{transform:translateX(0)}
+.notif-panel-header{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.notif-panel-header h3{font-size:17px;font-weight:800}
+.notif-list{flex:1;overflow-y:auto;padding:12px}
+.notif-item{display:flex;gap:12px;padding:14px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition)}
+.notif-item:hover{background:var(--bg)}
+.notif-item.unread{background:var(--primary-bg)}
+.notif-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notif-text h4{font-size:13px;font-weight:700}
+.notif-text p{font-size:12px;color:var(--text-muted);margin-top:2px}
+.notif-text .notif-time{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/*========== RESPONSIVE ==========*/
+@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-right:0}
+  .menu-toggle{display:flex}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .search-box{width:200px}
+}
+@media(max-width:600px){
+  .page-content{padding:16px}
+  .header{padding:0 16px}
+  .stats-grid{grid-template-columns:1fr}
+  .search-box{display:none}
+}
+
+/*========== ANIMATIONS ==========*/
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeIn .4s ease forwards}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pulse{animation:pulse 2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+.typing-dots span{display:inline-block;width:8px;height:8px;background:var(--text-muted);border-radius:50%;margin:0 2px;animation:pulse 1.4s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+
+/*========== ONBOARDING STEPPER ==========*/
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:24px;overflow-x:auto;padding:8px 0}
+.stepper-item{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stepper-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--bg);color:var(--text-muted);border:2px solid var(--border);flex-shrink:0}
+.stepper-item.active .stepper-num{background:var(--primary);color:#fff;border-color:var(--primary)}
+.stepper-item.done .stepper-num{background:var(--success);color:#fff;border-color:var(--success)}
+.stepper-label{font-size:12px;font-weight:700;color:var(--text-muted)}
+.stepper-item.active .stepper-label{color:var(--primary)}
+.stepper-item.done .stepper-label{color:var(--success)}
+.stepper-line{width:40px;height:2px;background:var(--border);flex-shrink:0;margin:0 4px}
+.stepper-item.done + .stepper-line{background:var(--success)}
+
+/*========== PORTFOLIO GRID ==========*/
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.portfolio-item{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-light);background:#fff;transition:var(--transition)}
+.portfolio-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.portfolio-img{height:180px;background:linear-gradient(135deg,var(--primary-bg),var(--secondary-bg));display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--primary)}
+.portfolio-body{padding:16px}
+.portfolio-body h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.portfolio-body p{font-size:12px;color:var(--text-muted)}
+
+/*========== SWITCH ==========*/
+.switch{position:relative;width:44px;height:24px;display:inline-block}
+.switch input{display:none}
+.switch-slider{position:absolute;inset:0;background:var(--border);border-radius:24px;cursor:pointer;transition:var(--transition)}
+.switch-slider::before{content:'';position:absolute;top:3px;right:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:var(--transition)}
+.switch input:checked+.switch-slider{background:var(--primary)}
+.switch input:checked+.switch-slider::before{transform:translateX(-20px)}
+
+/*========== QBR SECTION ==========*/
+.qbr-metric{text-align:center;padding:20px}
+.qbr-metric .qbr-val{font-size:36px;font-weight:900;line-height:1}
+.qbr-metric .qbr-label{font-size:12px;color:var(--text-muted);margin-top:4px}
+.qbr-metric .qbr-delta{font-size:12px;font-weight:700;margin-top:4px}
+
+/*========== MISC ==========*/
+.divider{height:1px;background:var(--border);margin:20px 0}
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}
+.text-center{text-align:center}.text-left{text-align:left}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.fw-700{font-weight:700}.fw-800{font-weight:800}
+.fs-12{font-size:12px}.fs-14{font-size:14px}.fs-16{font-size:16px}
+.clr-primary{color:var(--primary)}.clr-success{color:var(--success)}.clr-danger{color:var(--danger)}.clr-muted{color:var(--text-muted)}
+
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:99;display:none}
+.sidebar-overlay.show{display:block}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+    <button class="modal-close" onclick="toggleNotif()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- APP -->
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">F</div>
+    <div class="sidebar-brand">
+      <h2>Freelance-Up</h2>
+      <span>منصة نجاح الفريلانسر</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">الرئيسية</div>
+      <div class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i> لوحة التحكم</div>
+      <div class="nav-item" data-page="health"><i class="fas fa-heartbeat"></i> Health Score</div>
+      <div class="nav-item" data-page="onboarding"><i class="fas fa-rocket"></i> Onboarding Sprint</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">أدوات الذكاء الاصطناعي</div>
+      <div class="nav-item" data-page="aipilot"><i class="fas fa-robot"></i> AI Pilot<span class="badge">جديد</span></div>
+      <div class="nav-item" data-page="codementor"><i class="fas fa-code"></i> Code Mentor AI</div>
+      <div class="nav-item" data-page="mockinterview"><i class="fas fa-user-tie"></i> Mock Interviews</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">الفرص والعمل</div>
+      <div class="nav-item" data-page="opportunities"><i class="fas fa-briefcase"></i> Opportunity Tracker<span class="badge">5</span></div>
+      <div class="nav-item" data-page="portfolio"><i class="fas fa-palette"></i> Portfolio Builder</div>
+      <div class="nav-item" data-page="marketplace"><i class="fas fa-store"></i> Marketplace</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">النمو والفريق</div>
+      <div class="nav-item" data-page="growthfund"><i class="fas fa-coins"></i> Growth Fund</div>
+      <div class="nav-item" data-page="miniagency"><i class="fas fa-users"></i> Mini-Agency</div>
+      <div class="nav-item" data-page="community"><i class="fab fa-discord"></i> Community</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">التقارير</div>
+      <div class="nav-item" data-page="qbr"><i class="fas fa-chart-bar"></i> QBR Dashboard</div>
+      <div class="nav-item" data-page="settings"><i class="fas fa-cog"></i> الإعدادات</div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="navigateTo('settings')">
+      <div class="user-avatar">ن</div>
+      <div class="user-info">
+        <h4>نور أحمد</h4>
+        <span>فريلانسر - UI/UX</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-right flex items-center gap-12">
+    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="ابحث عن فرص، أدوات، أعضاء..." id="globalSearch" oninput="handleSearch(this.value)">
+    </div>
+  </div>
+  <div class="header-left flex items-center gap-8">
+    <button class="header-btn" onclick="toggleNotif()" title="الإشعارات">
+      <i class="fas fa-bell"></i>
+      <span class="dot" id="notifDot"></span>
+    </button>
+    <button class="header-btn" onclick="navigateTo('growthfund')" title="النقاط">
+      <i class="fas fa-coins"></i>
+    </button>
+    <button class="header-btn" onclick="toggleTheme()" title="وضع الألوان">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+<!-- ===== DASHBOARD ===== -->
+<div class="page active" id="page-dashboard">
+  <h1 class="page-title">مرحباً، نور 👋</h1>
+  <p class="page-subtitle">إليك نظرة عامة على أدائك اليوم</p>
+  
+  <div class="stats-grid">
+    <div class="card stat-card animate-in">
+      <div class="card-icon" style="background:var(--primary-bg);color:var(--primary)"><i class="fas fa-heartbeat"></i></div>
+      <div>
+        <div class="stat-value" id="dashHealthVal">78</div>
+        <div class="stat-label">Health Score</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +5 هذا الأسبوع</div>
+      </div>
+    </div>
+    <div class="card stat-card animate-in" style="animation-delay:.1s">
+      <div class="card-icon" style="background:var(--secondary-bg);color:var(--secondary)"><i class="fas fa-file-alt"></i></div>
+      <div>
+        <div class="stat-value">12</div>
+        <div class="stat-label">بروبوزال مُرسل</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +3 هذا الأسبوع</div>
+      </div>
+    </div>
+    <div class="card stat-card animate-in" style="animation-delay:.2s">
+      <div class="card-icon" style="background:rgba(253,203,110,.15);color:#e67e22"><i class="fas fa-trophy"></i></div>
+      <div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">مشاريع فُزت بها</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +1 هذا الشهر</div>
+      </div>
+    </div>
+    <div class="card stat-card animate-in" style="animation-delay:.3s">
+      <div class="card-icon" style="background:rgba(116,185,255,.12);color:#0984e3"><i class="fas fa-coins"></i></div>
+      <div>
+        <div class="stat-value" id="dashPoints">2,450</div>
+        <div class="stat-label">نقاط Growth Fund</div>
+        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +320 هذا الأسبوع</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-chart-line clr-primary"></i> أداء الأسبوع</div>
+        <button class="btn btn-sm btn-ghost">عرض الكل</button>
+      </div>
+      <canvas id="weeklyChart" height="200"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-fire clr-danger"></i> أحدث الفرص</div>
+        <button class="btn btn-sm btn-ghost" onclick="navigateTo('opportunities')">عرض الكل</button>
+      </div>
+      <div id="dashOpps"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-tasks clr-success"></i> المهام القادمة</div>
+      </div>
+      <div id="dashTasks"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="fas fa-bell clr-primary"></i> آخر الأنشطة</div>
+      </div>
+      <div class="timeline" id="dashTimeline"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEALTH SCORE ===== -->
+<div class="page" id="page-health">
+  <h1 class="page-title">Health Score <i class="fas fa-heartbeat clr-primary"></i></h1>
+  <p class="page-subtitle">متابعة شاملة لأدائك وصحة حسابك</p>
+
+  <div class="grid-2">
+    <div class="card text-center">
+      <div class="health-circle">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="78" fill="none" stroke="var(--border)" stroke-width="12"/>
+          <circle id="healthArc" cx="90" cy="90" r="78" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="107"/>
+        </svg>
+        <div class="score">
+          <div class="score-val" id="healthScoreVal">78</div>
+          <div class="score-label">من 100</div>
+        </div>
+      </div>
+      <div class="mt-16">
+        <span class="tag tag-success"><i class="fas fa-check-circle"></i> حالة جيدة</span>
+      </div>
+      <p class="fs-14 clr-muted mt-8">آخر تحديث: اليوم 10:30 صباحاً</p>
+    </div>
+    <div class="card">
+      <div class="card-title mb-16">تفاصيل التقييم</div>
+      <div id="healthBreakdown"></div>
+    </div>
+  </div>
+
+  <div class="card mt-24">
+    <div class="card-header">
+      <div class="card-title"><i class="fas fa-chart-area clr-primary"></i> تطور الـ Health Score</div>
+    </div>
+    <canvas id="healthTrendChart" height="120"></canvas>
+  </div>
+
+  <div class="grid-3 mt-24" id="healthRecommendations"></div>
+</div>
+
+<!-- ===== ONBOARDING SPRINT ===== -->
+<div class="page" id="page-onboarding">
+  <h1 class="page-title">7-Day Onboarding Sprint <i class="fas fa-rocket clr-primary"></i></h1>
+  <p class="page-subtitle">خطة إعداد متكاملة لأول 7 أيام</p>
+
+  <div class="stepper" id="onboardingStepper"></div>
+  
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title mb-16">تقدم الـ Onboarding</div>
+      <div id="onboardingTasks"></div>
+    </div>
+    <div class="card">
+      <div class="card-title mb-16">🎯 لحظة الـ Aha! Moment</div>
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:50px;margin-bottom:16px">🎉</div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:8px">أول دعوة مقابلة!</h3>
+        <p class="fs-14 clr-muted mb-16">هذه هي اللحظة التي يثبت فيها أن المنصة تعمل لك</p>
+        <div class="progress" style="height:12px">
+          <div class="progress-bar" style="width:60%;background:linear-gradient(90deg,var(--primary),var(--secondary))"></div>
+        </div>
+        <p class="fs-12 clr-muted mt-8">60% نحو أول دعوة مقابلة</p>
+      </div>
+      <div class="divider"></div>
+      <div style="padding:0 10px">
+        <h4 class="fs-14 fw-700 mb-8">KPIs المتابعة:</h4>
+        <div class="flex justify-between items-center mb-8">
+          <span class="fs-13">Time to Value (TTV)</span>
+          <span class="tag tag-success">3 أيام</span>
+        </div>
+        <div class="flex justify-between items-center mb-8">
+          <span class="fs-13">Activation Rate</span>
+          <span class="tag tag-primary">75%</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="fs-13">Profile Completion</span>
+          <span class="tag tag-warning">85%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI PILOT ===== -->
+<div class="page" id="page-aipilot">
+  <h1 class="page-title">AI Pilot <i class="fas fa-robot clr-primary"></i></h1>
+  <p class="page-subtitle">محرك البروبوزالات الذكي بتقنية GPT-4 و RAG</p>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="generate">✍️ توليد بروبوزال</div>
+    <div class="tab" data-tab="history">📋 البروبوزالات السابقة</div>
+    <div class="tab" data-tab="templates">📄 القوالب</div>
+  </div>
+
+  <div id="tab-generate">
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title mb-16">بيانات الفرصة</h3>
+        <div class="form-group">
+          <label>عنوان المشروع / الوظيفة</label>
+          <input type="text" id="aiJobTitle" placeholder="مثال: تصميم واجهة تطبيق موبايل">
+        </div>
+        <div class="form-group">
+          <label>وصف المشروع (الصق إعلان العميل)</label>
+          <textarea id="aiJobDesc" rows="5" placeholder="الصق هنا وصف المشروع من Upwork أو أي منصة..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>الميزانية المقترحة</label>
+            <input type="text" id="aiBudget" placeholder="$500">
+          </div>
+          <div class="form-group">
+            <label>المنصة</label>
+            <select id="aiPlatform">
+              <option>Upwork</option>
+              <option>Freelancer</option>
+              <option>مستقل</option>
+              <option>خمسات</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>نبرة الكتابة (Tone Matching)</label>
+          <select id="aiTone">
+            <option value="professional">احترافي رسمي</option>
+            <option value="friendly">ودي وقريب</option>
+            <option value="technical">تقني ومتخصص</option>
+            <option value="creative">إبداعي</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="generateProposal()">
+          <i class="fas fa-magic"></i> توليد البروبوزال بالـ AI
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📝 البروبوزال المُولّد</div>
+          <button class="btn btn-sm btn-ghost" onclick="copyProposal()"><i class="fas fa-copy"></i> نسخ</button>
+        </div>
+        <div id="proposalOutput" style="min-height:300px;padding:16px;background:var(--bg);border-radius:var(--radius-sm);font-size:14px;line-height:1.9;white-space:pre-wrap">
+          <div class="empty-state" style="padding:40px 0">
+            <i class="fas fa-file-signature" style="font-size:40px"></i>
+            <h3>جاهز للكتابة</h3>
+            <p>أدخل بيانات الفرصة واضغط "توليد" لإنشاء بروبوزال احترافي</p>
+          </div>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn btn-sm btn-outline" onclick="regenerateProposal()"><i class="fas fa-redo"></i> إعادة توليد</button>
+          <button class="btn btn-sm btn-secondary" onclick="saveProposal()"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-history" style="display:none">
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المشروع</th><th>المنصة</th><th>النبرة</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="proposalHistoryTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-templates" style="display:none">
+    <div class="grid-3" id="templateGrid"></div>
+  </div>
+</div>
+
+<!-- ===== CODE MENTOR AI ===== -->
+<div class="page" id="page-codementor">
+  <h1 class="page-title">Code Mentor AI <i class="fas fa-code clr-primary"></i></h1>
+  <p class="page-subtitle">مساعدك التقني لحل المشاكل البرمجية وتحسين JSS</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="chat-container" id="codeMentorChat">
+        <div class="chat-messages" id="codeMentorMessages">
+          <div class="chat-msg bot">
+            مرحباً! أنا Code Mentor AI 🤖<br>
+            اسألني أي سؤال برمجي أو الصق كود محتاج مساعدة فيه. أقدر أساعدك في:
+            <br>• حل الأخطاء البرمجية
+            <br>• مراجعة الكود
+            <br>• اقتراحات تحسين الأداء
+            <br>• شرح مفاهيم تقنية
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="codeMentorInput" placeholder="اكتب سؤالك أو الصق الكود هنا..." onkeypress="if(event.key==='Enter')sendCodeQuestion()">
+          <button onclick="sendCodeQuestion()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="card-title mb-16">📚 مواضيع شائعة</h3>
+      <div id="codeMentorTopics"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MOCK INTERVIEWS ===== -->
+<div class="page" id="page-mockinterview">
+  <h1 class="page-title">Mock Interviews <i class="fas fa-user-tie clr-primary"></i></h1>
+  <p class="page-subtitle">تدرّب على مقابلات العملاء مع AI</p>
+
+  <div class="grid-3 mb-24">
+    <div class="card text-center" style="cursor:pointer" onclick="startMockInterview('technical')">
+      <div style="font-size:40px;margin-bottom:12px">💻</div>
+      <h3 class="fs-16 fw-800 mb-8">مقابلة تقنية</h3>
+      <p class="fs-12 clr-muted">أسئلة عن مهاراتك التقنية وخبراتك</p>
+      <div class="tag tag-primary mt-16">مستوى متوسط</div>
+    </div>
+    <div class="card text-center" style="cursor:pointer" onclick="startMockInterview('behavioral')">
+      <div style="font-size:40px;margin-bottom:12px">🗣️</div>
+      <h3 class="fs-16 fw-800 mb-8">مقابلة سلوكية</h3>
+      <p class="fs-12 clr-muted">أسئلة عن أسلوب عملك والتعامل مع العملاء</p>
+      <div class="tag tag-success mt-16">مستوى مبتدئ</div>
+    </div>
+    <div class="card text-center" style="cursor:pointer" onclick="startMockInterview('discovery')">
+      <div style="font-size:40px;margin-bottom:12px">🔍</div>
+      <h3 class="fs-16 fw-800 mb-8">Discovery Call</h3>
+      <p class="fs-12 clr-muted">محاكاة مكالمة اكتشاف مع عميل جديد</p>
+      <div class="tag tag-warning mt-16">مستوى متقدم</div>
+    </div>
+  </div>
+
+  <div class="chat-container" id="mockInterviewChat" style="display:none">
+    <div class="chat-messages" id="mockInterviewMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="mockInterviewInput" placeholder="اكتب إجابتك..." onkeypress="if(event.key==='Enter')sendMockAnswer()">
+      <button onclick="sendMockAnswer()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  
+  <div class="card mt-24" id="interviewScore" style="display:none">
+    <div class="card-title mb-16">📊 تقييم أدائك</div>
+    <div id="interviewScoreContent"></div>
+  </div>
+</div>
+
+<!-- ===== OPPORTUNITY TRACKER ===== -->
+<div class="page" id="page-opportunities">
+  <h1 class="page-title">Opportunity Tracker <i class="fas fa-briefcase clr-primary"></i></h1>
+  <p class="page-subtitle">يبحث تلقائياً عن فرص مناسبة لمهاراتك 24/7</p>
+
+  <div class="flex items-center justify-between mb-24" style="flex-wrap:wrap;gap:12px">
+    <div class="tabs" style="margin-bottom:0">
+      <div class="tab active" onclick="filterOpps('all')">الكل</div>
+      <div class="tab" onclick="filterOpps('upwork')">Upwork</div>
+      <div class="tab" onclick="filterOpps('mostaql')">مستقل</div>
+      <div class="tab" onclick="filterOpps('khamsat')">خمسات</div>
+      <div class="tab" onclick="filterOpps('freelancer')">Freelancer</div>
+    </div>
+    <div class="flex gap-8">
+      <button class="btn btn-sm btn-primary" onclick="refreshOpps()"><i class="fas fa-sync-alt"></i> تحديث</button>
+      <select id="oppSort" onchange="sortOpps()" style="width:auto;padding:8px 14px;border-radius:var(--radius-xs);font-size:13px">
+        <option>الأحدث</option>
+        <option>الأعلى ميزانية</option>
+        <option>الأنسب لمهاراتك</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2" id="oppGrid"></div>
+</div>
+
+<!-- ===== PORTFOLIO BUILDER ===== -->
+<div class="page" id="page-portfolio">
+  <h1 class="page-title">Portfolio Builder <i class="fas fa-palette clr-primary"></i></h1>
+  <p class="page-subtitle">أنشئ بورتفوليو احترافي يجذب العملاء</p>
+
+  <div class="flex justify-between items-center mb-24">
+    <div class="flex gap-8">
+      <button class="btn btn-primary" onclick="showAddProjectModal()"><i class="fas fa-plus"></i> إضافة مشروع</button>
+      <button class="btn btn-outline" onclick="previewPortfolio()"><i class="fas fa-eye"></i> معاينة</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid"></div>
+</div>
+
+<!-- ===== MARKETPLACE ===== -->
+<div class="page" id="page-marketplace">
+  <h1 class="page-title">Marketplace <i class="fas fa-store clr-primary"></i></h1>
+  <p class="page-subtitle">سوق داخلي للمشاريع والتعاون</p>
+
+  <div class="tabs mb-24">
+    <div class="tab active" onclick="filterMarket('all')">الكل</div>
+    <div class="tab" onclick="filterMarket('web')">تطوير ويب</div>
+    <div class="tab" onclick="filterMarket('design')">تصميم</div>
+    <div class="tab" onclick="filterMarket('mobile')">تطبيقات</div>
+    <div class="tab" onclick="filterMarket('writing')">كتابة محتوى</div>
+  </div>
+
+  <div class="grid-3" id="marketGrid"></div>
+</div>
+
+<!-- ===== GROWTH FUND ===== -->
+<div class="page" id="page-growthfund">
+  <h1 class="page-title">Growth Fund <i class="fas fa-coins clr-primary"></i></h1>
+  <p class="page-subtitle">اقتصاد ألعاب متكامل - اكسب نقاط واستبدلها بمكافآت</p>
+
+  <div class="stats-grid">
+    <div class="card stat-card">
+      <div class="card-icon" style="background:rgba(253,203,110,.15);color:#e67e22"><i class="fas fa-coins"></i></div>
+      <div><div class="stat-value clr-primary" id="totalPoints">2,450</div><div class="stat-label">نقاط متاحة</div></div>
+    </div>
+    <div class="card stat-card">
+      <div class="card-icon" style="background:var(--secondary-bg);color:var(--secondary)"><i class="fas fa-level-up-alt"></i></div>
+      <div><div class="stat-value">المستوى 5</div><div class="stat-label">الرتبة الحالية</div></div>
+    </div>
+    <div class="card stat-card">
+      <div class="card-icon" style="background:var(--primary-bg);color:var(--primary)"><i class="fas fa-fire"></i></div>
+      <div><div class="stat-value">12 يوم</div><div class="stat-label">سلسلة النشاط</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🏆 لوحة المتصدرين</div>
+      </div>
+      <div id="leaderboard"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎁 المكافآت المتاحة</div>
+      </div>
+      <div id="rewardsList"></div>
+    </div>
+  </div>
+
+  <div class="card mt-24">
+    <div class="card-header">
+      <div class="card-title">📈 كيف تكسب نقاط؟</div>
+    </div>
+    <div id="earnPointsList"></div>
+  </div>
+</div>
+
+<!-- ===== MINI-AGENCY ===== -->
+<div class="page" id="page-miniagency">
+  <h1 class="page-title">Mini-Agency Builder <i class="fas fa-users clr-primary"></i></h1>
+  <p class="page-subtitle">كوّن فريق صغير وابني وكالتك المصغرة</p>
+
+  <div class="grid-2 mb-24">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">👥 أعضاء الفريق</div>
+        <button class="btn btn-sm btn-primary" onclick="showAddMemberModal()"><i class="fas fa-plus"></i> إضافة عضو</button>
+      </div>
+      <div id="teamMembers"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">💬 محادثة الفريق</div>
+      </div>
+      <div class="chat-container" style="height:350px;border:none">
+        <div class="chat-messages" id="teamChatMessages">
+          <div class="chat-msg bot">مرحباً بالجميع في مساحة العمل المشتركة! 🚀</div>
+        </div>
+        <div class="chat-input" style="border-top:1px solid var(--border)">
+          <input type="text" id="teamChatInput" placeholder="اكتب رسالة للفريق..." onkeypress="if(event.key==='Enter')sendTeamMessage()">
+          <button onclick="sendTeamMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">📋 لوحة المهام</div>
+      <button class="btn btn-sm btn-primary" onclick="addKanbanTask()"><i class="fas fa-plus"></i> مهمة جديدة</button>
+    </div>
+    <div class="kanban" id="kanbanBoard"></div>
+  </div>
+</div>
+
+<!-- ===== COMMUNITY ===== -->
+<div class="page" id="page-community">
+  <h1 class="page-title">Community <i class="fab fa-discord clr-primary"></i></h1>
+  <p class="page-subtitle">مجتمع المستقلين - تواصل وتعلم وتعاون</p>
+
+  <div class="grid-2">
+    <div>
+      <div class="card mb-16">
+        <h3 class="card-title mb-16">📢 القنوات</h3>
+        <div id="communityChannels"></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title mb-16">🕐 Office Hours القادمة</h3>
+        <div id="officeHours"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title" id="currentChannelName"># عام</div>
+      </div>
+      <div class="chat-container" style="height:500px;border:none">
+        <div class="chat-messages" id="communityMessages">
+          <div class="chat-msg bot">مرحباً بك في قناة #عام! شارك أفكارك وأسئلتك 💜</div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="communityInput" placeholder="شارك في المحادثة..." onkeypress="if(event.key==='Enter')sendCommunityMsg()">
+          <button onclick="sendCommunityMsg()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QBR DASHBOARD ===== -->
+<div class="page" id="page-qbr">
+  <h1 class="page-title">QBR Dashboard <i class="fas fa-chart-bar clr-primary"></i></h1>
+  <p class="page-subtitle">Quarterly Business Review - تقرير ربع سنوي</p>
+
+  <div class="stats-grid">
+    <div class="card qbr-metric">
+      <div class="qbr-val clr-primary">$4,250</div>
+      <div class="qbr-label">إجمالي الأرباح</div>
+      <div class="qbr-delta clr-success"><i class="fas fa-arrow-up"></i> +32%</div>
+    </div>
+    <div class="card qbr-metric">
+      <div class="qbr-val clr-success">92%</div>
+      <div class="qbr-label">Job Success Score</div>
+      <div class="qbr-delta clr-success"><i class="fas fa-arrow-up"></i> +5%</div>
+    </div>
+    <div class="card qbr-metric">
+      <div class="qbr-val" style="color:#e67e22">8</div>
+      <div class="qbr-label">مشاريع مكتملة</div>
+      <div class="qbr-delta clr-success"><i class="fas fa-arrow-up"></i> +3</div>
+    </div>
+    <div class="card qbr-metric">
+      <div class="qbr-val" style="color:#0984e3">4.9</div>
+      <div class="qbr-label">متوسط التقييم</div>
+      <div class="qbr-delta clr-success">⭐ ممتاز</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title mb-16">📈 الأرباح الشهرية</div>
+      <canvas id="revenueChart" height="200"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title mb-16">🎯 أهداف SMART للربع القادم</div>
+      <div id="smartGoals"></div>
+    </div>
+  </div>
+
+  <div class="card mt-24">
+    <div class="card-header">
+      <div class="card-title">📋 ملخص الربع</div>
+      <button class="btn btn-sm btn-primary" onclick="exportQBR()"><i class="fas fa-download"></i> تصدير PDF</button>
+    </div>
+    <div id="qbrSummary"></div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS ===== -->
+<div class="page" id="page-settings">
+  <h1 class="page-title">الإعدادات <i class="fas fa-cog clr-primary"></i></h1>
+  <p class="page-subtitle">تخصيص حسابك وإعدادات المنصة</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 class="card-title mb-16">👤 الملف الشخصي</h3>
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" id="settingsName" value="نور أحمد">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="settingsEmail" value="noor@freelance-up.com">
+      </div>
+      <div class="form-group">
+        <label>التخصص</label>
+        <select id="settingsSpecialty">
+          <option selected>UI/UX Design</option>
+          <option>Frontend Development</option>
+          <option>Backend Development</option>
+          <option>Full Stack</option>
+          <option>Mobile Development</option>
+          <option>كتابة محتوى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>المهارات</label>
+        <input type="text" id="settingsSkills" value="Figma, Adobe XD, React, CSS, User Research">
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ التغييرات</button>
+    </div>
+    <div class="card">
+      <h3 class="card-title mb-16">🔔 إعدادات الإشعارات</h3>
+      <div class="flex justify-between items-center mb-16">
+        <div><h4 class="fs-14 fw-700">فرص جديدة</h4><p class="fs-12 clr-muted">إشعار عند ظهور فرصة مناسبة</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label>
+      </div>
+      <div class="flex justify-between items-center mb-16">
+        <div><h4 class="fs-14 fw-700">تنبيه Health Score</h4><p class="fs-12 clr-muted">تنبيه عند انخفاض النتيجة عن 50%</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label>
+      </div>
+      <div class="flex justify-between items-center mb-16">
+        <div><h4 class="fs-14 fw-700">رسائل الفريق</h4><p class="fs-12 clr-muted">إشعارات محادثات Mini-Agency</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label>
+      </div>
+      <div class="flex justify-between items-center mb-16">
+        <div><h4 class="fs-14 fw-700">تحديثات المنصة</h4><p class="fs-12 clr-muted">أخبار وتحديثات Freelance-Up</p></div>
+        <label class="switch"><input type="checkbox"><span class="switch-slider"></span></label>
+      </div>
+      <div class="divider"></div>
+      <h3 class="card-title mb-16 mt-16">🔗 ربط الحسابات</h3>
+      <div class="flex justify-between items-center mb-12">
+        <div class="flex items-center gap-8"><i class="fab fa-linkedin" style="color:#0077b5;font-size:20px"></i><span class="fs-14 fw-700">LinkedIn</span></div>
+        <button class="btn btn-sm btn-outline">ربط</button>
+      </div>
+      <div class="flex justify-between items-center mb-12">
+        <div class="flex items-center gap-8"><span style="font-size:20px">🟢</span><span class="fs-14 fw-700">Upwork</span></div>
+        <span class="tag tag-success">متصل</span>
+      </div>
+      <div class="flex justify-between items-center mb-12">
+        <div class="flex items-center gap-8"><i class="fab fa-github" style="font-size:20px"></i><span class="fs-14 fw-700">GitHub</span></div>
+        <button class="btn btn-sm btn-outline">ربط</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- page-content -->
+</div><!-- main -->
+</div><!-- app -->
+
+<!-- ADD PROJECT MODAL -->
+<div class="modal-overlay" id="addProjectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>إضافة مشروع جديد</h3>
+      <div class="modal-close" onclick="closeModal('addProjectModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>اسم المشروع</label>
+        <input type="text" id="projName" placeholder="مثال: تصميم تطبيق للتوصيل">
+      </div>
+      <div class="form-group">
+        <label>الوصف</label>
+        <textarea id="projDesc" placeholder="وصف مختصر للمشروع"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="projCategory">
+            <option>تصميم UI/UX</option>
+            <option>تطوير ويب</option>
+            <option>تطوير تطبيقات</option>
+            <option>كتابة محتوى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>رابط المشروع</label>
+          <input type="url" id="projLink" placeholder="https://...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addProjectModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="addProject()"><i class="fas fa-plus"></i> إضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal-overlay" id="addMemberModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>إضافة عضو للفريق</h3>
+      <div class="modal-close" onclick="closeModal('addMemberModal')"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>اسم العضو</label>
+        <input type="text" id="memberName" placeholder="مثال: أحمد محمد">
+      </div>
+      <div class="form-group">
+        <label>التخصص</label>
+        <select id="memberRole">
+          <option>Frontend Developer</option>
+          <option>Backend Developer</option>
+          <option>UI/UX Designer</option>
+          <option>Content Writer</option>
+          <option>Project Manager</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="memberEmail" placeholder="email@example.com">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addMemberModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="addTeamMember()"><i class="fas fa-plus"></i> إضافة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STATE MANAGEMENT =====
+const state = {
+  currentPage:'dashboard',
+  healthScore:78,
+  points:2450,
+  proposals:[],
+  portfolio:[
+    {id:1,name:'تصميم تطبيق توصيل',desc:'واجهة مستخدم كاملة لتطبيق توصيل طعام',cat:'تصميم UI/UX',icon:'fa-mobile-alt'},
+    {id:2,name:'موقع متجر إلكتروني',desc:'تصميم وتطوير متجر إلكتروني متكامل',cat:'تطوير ويب',icon:'fa-shopping-cart'},
+    {id:3,name:'داشبورد إدارة مشاريع',desc:'لوحة تحكم لمتابعة المشاريع والفريق',cat:'تصميم UI/UX',icon:'fa-chart-pie'},
+    {id:4,name:'تطبيق تعلم إلكتروني',desc:'تطبيق موبايل لدورات تعليمية أونلاين',cat:'تطوير تطبيقات',icon:'fa-graduation-cap'},
+  ],
+  teamMembers:[
+    {id:1,name:'نور أحمد',role:'UI/UX Designer',color:'#6C5CE7',initials:'ن'},
+    {id:2,name:'خالد محمد',role:'Frontend Developer',color:'#00b894',initials:'خ'},
+    {id:3,name:'سارة علي',role:'Backend Developer',color:'#e17055',initials:'س'},
+  ],
+  kanban:{
+    todo:[{title:'تصميم صفحة الهبوط',desc:'تصميم Landing Page جديدة'},{title:'كتابة محتوى المدونة',desc:'3 مقالات عن UX'}],
+    progress:[{title:'تطوير واجهة الدفع',desc:'ربط Stripe API'}],
+    review:[{title:'اختبار التطبيق',desc:'User Testing للنسخة Beta'}],
+    done:[{title:'تصميم الشعار',desc:'شعار المشروع الجديد'},{title:'إعداد قاعدة البيانات',desc:'MongoDB Setup'}]
+  },
+  mockInterviewActive:false,
+  mockQuestionIndex:0,
+  mockType:'',
+  notifs:[
+    {icon:'fa-briefcase',color:'var(--primary)',title:'فرصة جديدة على Upwork!',text:'مشروع UI/UX يطابق مهاراتك بنسبة 95%',time:'منذ 5 دقائق',unread:true},
+    {icon:'fa-trophy',color:'var(--accent-dark)',title:'مبروك! فزت بمشروع',text:'عميل John قبل عرضك على مشروع Dashboard',time:'منذ ساعة',unread:true},
+    {icon:'fa-heartbeat',color:'var(--success)',title:'Health Score ارتفع!',text:'نتيجتك الآن 78 (+5 نقاط)',time:'منذ 3 ساعات',unread:false},
+    {icon:'fa-coins',color:'#e67e22',title:'كسبت 150 نقطة',text:'مكافأة إكمال 3 بروبوزالات هذا الأسبوع',time:'أمس',unread:false},
+    {icon:'fa-users',color:'var(--primary)',title:'عضو جديد في الفريق',text:'سارة علي انضمت لفريق Mini-Agency',time:'أمس',unread:false},
+  ]
+};
+
+// ===== NAVIGATION =====
+function navigateTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');el.classList.add('animate-in')}
+  const nav=document.querySelector(`.nav-item[data-page="${page}"]`);
+  if(nav)nav.classList.add('active');
+  state.currentPage=page;
+  // close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+}
+document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
+  item.addEventListener('click',()=>navigateTo(item.dataset.page));
+});
+
+// ===== SIDEBAR TOGGLE =====
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+// ===== NOTIFICATIONS =====
+function toggleNotif(){
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+function renderNotifications(){
+  const list=document.getElementById('notifList');
+  list.innerHTML=state.notifs.map(n=>`
+    <div class="notif-item ${n.unread?'unread':''}">
+      <div class="notif-icon" style="background:${n.color}20;color:${n.color}"><i class="fas ${n.icon}"></i></div>
+      <div class="notif-text">
+        <h4>${n.title}</h4>
+        <p>${n.text}</p>
+        <div class="notif-time">${n.time}</div>
+      </div>
+    </div>
+  `).join('');
+  const dot=document.getElementById('notifDot');
+  dot.style.display=state.notifs.some(n=>n.unread)?'block':'none';
+}
+
+// ===== TOAST =====
+function showToast(msg,type='success'){
+  const icons={success:'fa-check-circle',warning:'fa-exclamation-triangle',error:'fa-times-circle',info:'fa-info-circle'};
+  const container=document.getElementById('toastContainer');
+  const toast=document.createElement('div');
+  toast.className=`toast ${type}`;
+  toast.innerHTML=`<div class="toast-icon"><i class="fas ${icons[type]}"></i></div><span>${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(()=>toast.classList.add('show'),50);
+  setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>toast.remove(),400)},3500);
+}
+
+// ===== TABS =====
+document.querySelectorAll('.tabs').forEach(tabGroup=>{
+  tabGroup.querySelectorAll('.tab[data-tab]').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabGroup.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const parent=tab.closest('.page');
+      if(parent){
+        parent.querySelectorAll('[id^="tab-"]').forEach(c=>c.style.display='none');
+        const target=parent.querySelector('#tab-'+tab.dataset.tab);
+        if(target)target.style.display='block';
+      }
+    });
+  });
+});
+
+// ===== MODAL =====
+function showModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function showAddProjectModal(){showModal('addProjectModal')}
+function showAddMemberModal(){showModal('addMemberModal')}
+
+// ===== DASHBOARD =====
+function initDashboard(){
+  // Weekly chart
+  const ctx=document.getElementById('weeklyChart');
+  if(ctx){
+    new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],
+        datasets:[
+          {label:'بروبوزالات',data:[2,3,1,4,2,3,1],borderColor:'#6C5CE7',backgroundColor:'rgba(108,92,231,.1)',fill:true,tension:.4,borderWidth:2.5,pointBackgroundColor:'#6C5CE7',pointRadius:4},
+          {label:'مقابلات',data:[0,1,0,1,1,0,1],borderColor:'#00b894',backgroundColor:'rgba(0,184,148,.1)',fill:true,tension:.4,borderWidth:2.5,pointBackgroundColor:'#00b894',pointRadius:4}
+        ]
+      },
+      options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{family:'Cairo',size:12},usePointStyle:true,padding:16}}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{family:'Cairo'}}},x:{grid:{display:false},ticks:{font:{family:'Cairo'}}}}}
+    });
+  }
+
+  // Dashboard opportunities
+  const opps=[
+    {title:'تصميم واجهة تطبيق SaaS',platform:'Upwork',budget:'$800-1200',match:'95%'},
+    {title:'تطوير صفحة هبوط React',platform:'Freelancer',budget:'$500-700',match:'88%'},
+    {title:'تصميم هوية بصرية كاملة',platform:'مستقل',budget:'$300-500',match:'82%'},
+  ];
+  document.getElementById('dashOpps').innerHTML=opps.map(o=>`
+    <div class="flex items-center justify-between" style="padding:12px 0;border-bottom:1px solid var(--border-light)">
+      <div>
+        <div class="fs-14 fw-700">${o.title}</div>
+        <div class="fs-12 clr-muted">${o.platform} • ${o.budget}</div>
+      </div>
+      <span class="tag tag-primary">${o.match} تطابق</span>
+    </div>
+  `).join('');
+
+  // Tasks
+  const tasks=[
+    {text:'أرسل 3 بروبوزالات اليوم',done:false},
+    {text:'حدّث البورتفوليو بمشروع جديد',done:false},
+    {text:'أكمل اختبار Mock Interview',done:true},
+    {text:'راجع فرص Upwork الجديدة',done:true},
+  ];
+  document.getElementById('dashTasks').innerHTML=tasks.map(t=>`
+    <div class="flex items-center gap-12" style="padding:10px 0;border-bottom:1px solid var(--border-light)">
+      <input type="checkbox" ${t.done?'checked':''} style="width:18px;height:18px;accent-color:var(--primary)">
+      <span class="fs-14 ${t.done?'clr-muted':''}" style="${t.done?'text-decoration:line-through':''}">${t.text}</span>
+    </div>
+  `).join('');
+
+  // Timeline
+  const timeline=[
+    {time:'10:30 صباحاً',title:'أرسلت بروبوزال جديد',desc:'مشروع تصميم Dashboard على Upwork',done:true},
+    {time:'09:15 صباحاً',title:'Health Score تحسّن',desc:'ارتفع من 73 إلى 78 نقطة',done:true},
+    {time:'أمس',title:'فزت بمشروع!',desc:'عميل John قبل عرضك - $650',done:true},
+    {time:'قبل يومين',title:'أكملت Mock Interview',desc:'تقييم 85/100 - أداء ممتاز',done:false},
+  ];
+  document.getElementById('dashTimeline').innerHTML=timeline.map(t=>`
+    <div class="timeline-item ${t.done?'done':''}">
+      <div class="tl-time">${t.time}</div>
+      <div class="tl-title">${t.title}</div>
+      <div class="tl-desc">${t.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ===== HEALTH SCORE =====
+function initHealthScore(){
+  const breakdown=[
+    {label:'نشاط المنصة',val:85,color:'var(--primary)',weight:'25%'},
+    {label:'معدل الاستجابة',val:92,color:'var(--success)',weight:'20%'},
+    {label:'مشاريع ناجحة',val:75,color:'#e67e22',weight:'25%'},
+    {label:'بروفايل مكتمل',val:90,color:'#0984e3',weight:'15%'},
+    {label:'تقييم العملاء',val:88,color:'var(--primary-light)',weight:'15%'},
+  ];
+  document.getElementById('healthBreakdown').innerHTML=breakdown.map(b=>`
+    <div class="mb-16">
+      <div class="flex justify-between items-center mb-8">
+        <span class="fs-13 fw-700">${b.label}</span>
+        <div class="flex items-center gap-8">
+          <span class="fs-12 clr-muted">الوزن: ${b.weight}</span>
+          <span class="fs-14 fw-800" style="color:${b.color}">${b.val}%</span>
+        </div>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" style="width:${b.val}%;background:${b.color}"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Health Trend Chart
+  const ctx2=document.getElementById('healthTrendChart');
+  if(ctx2){
+    new Chart(ctx2,{
+      type:'line',
+      data:{
+        labels:['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+        datasets:[{label:'Health Score',data:[45,52,58,65,73,78],borderColor:'#6C5CE7',backgroundColor:'rgba(108,92,231,.1)',fill:true,tension:.4,borderWidth:3,pointBackgroundColor:'#6C5CE7',pointRadius:5}]
+      },
+      options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{family:'Cairo'}}},x:{grid:{display:false},ticks:{font:{family:'Cairo'}}}}}
+    });
+  }
+
+  // Recommendations
+  const recs=[
+    {icon:'fa-paper-plane',color:'var(--primary)',title:'أرسل مزيد من البروبوزالات',desc:'هدف: 5 بروبوزالات يومياً لرفع النتيجة'},
+    {icon:'fa-clock',color:'var(--success)',title:'حسّن سرعة الاستجابة',desc:'رد على الرسائل خلال أقل من ساعة'},
+    {icon:'fa-star',color:'#e67e22',title:'اطلب تقييمات من العملاء',desc:'اطلب review بعد كل مشروع ناجح'},
+  ];
+  document.getElementById('healthRecommendations').innerHTML=recs.map(r=>`
+    <div class="card">
+      <div class="card-icon mb-16" style="background:${r.color}15;color:${r.color}"><i class="fas ${r.icon}"></i></div>
+      <h4 class="fs-14 fw-800 mb-8">${r.title}</h4>
+      <p class="fs-12 clr-muted">${r.desc}</p>
+    </div>
+  `).join('');
+}
+
+// ===== ONBOARDING =====
+function initOnboarding(){
+  const steps=[
+    {label:'Welcome Call',done:true},
+    {label:'إعداد البروفايل',done:true},
+    {label:'ربط المنصات',done:true},
+    {label:'أول بروبوزال',done:true},
+    {label:'إعداد AI Pilot',done:false,active:true},
+    {label:'أول مقابلة',done:false},
+    {label:'أول مشروع! 🎉',done:false},
+  ];
+  document.getElementById('onboardingStepper').innerHTML=steps.map((s,i)=>`
+    <div class="stepper-item ${s.done?'done':s.active?'active':''}">
+      <div class="stepper-num">${s.done?'<i class="fas fa-check"></i>':i+1}</div>
+      <div class="stepper-label">${s.label}</div>
+    </div>
+    ${i<steps.length-1?'<div class="stepper-line"></div>':''}
+  `).join('');
+
+  const tasks=[
+    {text:'إتمام مكالمة الترحيب مع CSM',done:true,day:'اليوم 1'},
+    {text:'إعداد الملف الشخصي بالكامل',done:true,day:'اليوم 1'},
+    {text:'ربط حساب Upwork',done:true,day:'اليوم 2'},
+    {text:'إرسال أول بروبوزال بالـ AI Pilot',done:true,day:'اليوم 3'},
+    {text:'إعداد Opportunity Tracker',done:false,day:'اليوم 4'},
+    {text:'إكمال أول Mock Interview',done:false,day:'اليوم 5'},
+    {text:'إضافة 3 مشاريع للبورتفوليو',done:false,day:'اليوم 6'},
+    {text:'الحصول على أول دعوة مقابلة! 🎯',done:false,day:'اليوم 7'},
+  ];
+  document.getElementById('onboardingTasks').innerHTML=tasks.map(t=>`
+    <div class="flex items-center gap-12" style="padding:12px 0;border-bottom:1px solid var(--border-light)">
+      <input type="checkbox" ${t.done?'checked':''} style="width:18px;height:18px;accent-color:var(--primary)" onchange="handleOnboardingCheck(this)">
+      <div class="flex-col" style="flex:1">
+        <span class="fs-14 fw-600 ${t.done?'clr-muted':''}" style="${t.done?'text-decoration:line-through':''}">${t.text}</span>
+        <span class="fs-11 clr-muted">${t.day}</span>
+      </div>
+      ${t.done?'<span class="tag tag-success">✓</span>':'<span class="tag tag-warning">قيد التنفيذ</span>'}
+    </div>
+  `).join('');
+}
+function handleOnboardingCheck(el){
+  if(el.checked){showToast('أحسنت! مهمة مكتملة ✅','success');state.points+=50;}
+}
+
+// ===== AI PILOT =====
+const proposalTemplates={
+  professional:{
+    greeting:'مرحباً {client},',
+    body:'لفت انتباهي مشروعكم "{title}" وأعتقد أنني المرشح المثالي لتنفيذه.\n\nلدي خبرة {years} سنوات في {field} وقد عملت على مشاريع مماثلة حققت نتائج استثنائية. فيما يلي ما يميز عرضي:\n\n1. فهم عميق لاحتياجاتكم بناءً على وصف المشروع\n2. خبرة سابقة في مشاريع مشابهة مع تقييم 5 نجوم\n3. التزام تام بالمواعيد والجودة\n4. تواصل مستمر وتقارير أسبوعية\n\nأقترح تنفيذ المشروع خلال {timeline} بميزانية {budget}.\n\nيسعدني مناقشة التفاصيل في مكالمة قصيرة.',
+    closing:'تحياتي,\n{name}'
+  },
+  friendly:{
+    greeting:'أهلاً {client}! 👋',
+    body:'شفت مشروعكم "{title}" وحماستي عالية جداً! هذا بالضبط نوع المشاريع اللي أحبها وأبدع فيها 🎨\n\nخليني أقولك ليش أنا الشخص المناسب:\n\n✅ شغال في المجال من {years} سنوات\n✅ عندي بورتفوليو مليان مشاريع مشابهة\n✅ التقييم عندي {rating} - العملاء يحبون شغلي\n✅ التواصل معي سهل ومستمر\n\nأقدر أبدأ فوراً وأخلص المشروع في {timeline}.\n\nموعدنا كول قصيرة نتكلم عن التفاصيل؟ 😊',
+    closing:'بانتظارك!\n{name}'
+  },
+  technical:{
+    greeting:'Dear {client},',
+    body:'I came across your project "{title}" and believe my technical expertise makes me the ideal candidate.\n\nTechnical Approach:\n• Architecture: Scalable and maintainable design patterns\n• Tech Stack: React/Next.js, Node.js, PostgreSQL (customizable per requirements)\n• Testing: Unit tests + integration tests with 90%+ coverage\n• Performance: Optimized for speed and scalability\n\nDeliverables:\n1. Clean, documented codebase following best practices\n2. Responsive design across all devices\n3. API documentation (Swagger/OpenAPI)\n4. Deployment setup (CI/CD pipeline)\n\nTimeline: {timeline}\nBudget: {budget}\n\nI\'d love to discuss the technical requirements in detail.',
+    closing:'Best regards,\n{name}'
+  },
+  creative:{
+    greeting:'✨ مرحباً {client}!',
+    body:'مشروعكم "{title}" لفت نظري فوراً - وعندي رؤية مميزة أحب أشاركها معكم!\n\n🎯 الرؤية الإبداعية:\nأقترح نهج يركز على تجربة المستخدم أولاً، مع تصميم يحكي قصة علامتكم التجارية بطريقة تجذب وتُلهم.\n\n🛠️ المنهجية:\n• Discovery: فهم أهدافكم وجمهوركم المستهدف\n• Ideation: تصورات إبداعية متعددة\n• Design: تصميم عصري يتماشى مع أحدث الاتجاهات\n• Refinement: تعديلات حتى الرضا التام\n\n📦 ما ستحصلون عليه:\n• تصاميم أصلية 100% بجودة عالية\n• ملفات مصدرية قابلة للتعديل\n• دليل استخدام الهوية البصرية\n\nالمدة: {timeline} | الميزانية: {budget}',
+    closing:'دعونا نبدع معاً! 🚀\n{name}'
+  }
+};
+
+function generateProposal(){
+  const title=document.getElementById('aiJobTitle').value||'مشروع جديد';
+  const desc=document.getElementById('aiJobDesc').value;
+  const budget=document.getElementById('aiBudget').value||'$500';
+  const tone=document.getElementById('aiTone').value;
+  const output=document.getElementById('proposalOutput');
+  
+  if(!desc){
+    showToast('يرجى إدخال وصف المشروع','warning');
+    return;
+  }
+
+  output.innerHTML='<div class="text-center" style="padding:60px"><i class="fas fa-spinner spin" style="font-size:30px;color:var(--primary)"></i><p class="mt-16 fw-700">AI Pilot يكتب البروبوزال...</p><p class="fs-12 clr-muted">تحليل المشروع بتقنية RAG + GPT-4</p></div>';
+
+  setTimeout(()=>{
+    const template=proposalTemplates[tone]||proposalTemplates.professional;
+    let proposal=template.greeting.replace('{client}','العميل الكريم')+'\n\n';
+    proposal+=template.body
+      .replace('{title}',title)
+      .replace('{years}','5+')
+      .replace('{field}','هذا المجال')
+      .replace('{timeline}','2-3 أسابيع')
+      .replace('{budget}',budget)
+      .replace('{rating}','4.9/5');
+    proposal+='\n\n'+template.closing.replace('{name}','نور أحمد');
+    
+    output.textContent=proposal;
+    output.style.whiteSpace='pre-wrap';
+    showToast('✅ تم توليد البروبوزال بنجاح!','success');
+    
+    // Save to history
+    state.proposals.push({title,platform:document.getElementById('aiPlatform').value,tone,date:new Date().toLocaleDateString('ar'),status:'جاهز',text:proposal});
+    renderProposalHistory();
+  },2500);
+}
+
+function regenerateProposal(){generateProposal()}
+
+function copyProposal(){
+  const text=document.getElementById('proposalOutput').textContent;
+  if(text&&!text.includes('جاهز للكتابة')){
+    navigator.clipboard.writeText(text).then(()=>showToast('✅ تم نسخ البروبوزال!','success'));
+  }
+}
+
+function saveProposal(){showToast('✅ تم حفظ البروبوزال','success')}
+
+function renderProposalHistory(){
+  const table=document.getElementById('proposalHistoryTable');
+  if(!table)return;
+  const tones={professional:'احترافي',friendly:'ودي',technical:'تقني',creative:'إبداعي'};
+  table.innerHTML=state.proposals.map(p=>`
+    <tr>
+      <td class="fw-700">${p.title}</td>
+      <td><span class="tag tag-info">${p.platform}</span></td>
+      <td>${tones[p.tone]||p.tone}</td>
+      <td>${p.date}</td>
+      <td><span class="tag tag-success">${p.status}</span></td>
+      <td><button class="btn btn-sm btn-ghost" onclick="showToast('تم نسخ البروبوزال','success')"><i class="fas fa-copy"></i></button></td>
+    </tr>
+  `).join('');
+}
+
+function initTemplates(){
+  const templates=[
+    {title:'بروبوزال احترافي',desc:'قالب رسمي يناسب المشاريع الكبيرة',icon:'fa-briefcase',tone:'professional'},
+    {title:'بروبوزال ودي',desc:'نبرة قريبة تناسب المشاريع الإبداعية',icon:'fa-heart',tone:'friendly'},
+    {title:'بروبوزال تقني',desc:'يركز على التفاصيل التقنية',icon:'fa-laptop-code',tone:'technical'},
+    {title:'بروبوزال إبداعي',desc:'للمشاريع التي تحتاج لمسة إبداعية',icon:'fa-paint-brush',tone:'creative'},
+    {title:'رد على رفض',desc:'رد احترافي عند عدم قبول العرض',icon:'fa-reply',tone:'professional'},
+    {title:'متابعة عميل',desc:'رسالة متابعة بعد إرسال العرض',icon:'fa-redo',tone:'friendly'},
+  ];
+  document.getElementById('templateGrid').innerHTML=templates.map(t=>`
+    <div class="card" style="cursor:pointer" onclick="document.getElementById('aiTone').value='${t.tone}';navigateTo('aipilot')">
+      <div class="card-icon mb-16" style="background:var(--primary-bg);color:var(--primary)"><i class="fas ${t.icon}"></i></div>
+      <h4 class="fs-14 fw-800">${t.title}</h4>
+      <p class="fs-12 clr-muted mt-8">${t.desc}</p>
+    </div>
+  `).join('');
+}
+
+// ===== CODE MENTOR =====
+const codeResponses={
+  'react':' لاستخدام React Hooks بشكل فعال:\n\n```javascript\n// useState للحالة المحلية\nconst [count, setCount] = useState(0);\n\n// useEffect للتأثيرات الجانبية\nuseEffect(() => {\n  document.title = `Clicked ${count} times`;\n}, [count]);\n\n// useCallback لتحسين الأداء\nconst handleClick = useCallback(() => {\n  setCount(prev => prev + 1);\n}, []);\n```\n\n💡 نصيحة: استخدم useMemo للحسابات المكلفة',
+  'css':'لتوسيط عنصر بـ CSS:\n\n```css\n/* Flexbox */\n.parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n/* Grid */\n.parent {\n  display: grid;\n  place-items: center;\n}\n\n/* Position */\n.child {\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}\n```',
+  'api':'للتعامل مع API:\n\n```javascript\n// Fetch API\nconst fetchData = async () => {\n  try {\n    const res = await fetch(url);\n    const data = await res.json();\n    return data;\n  } catch (error) {\n    console.error("Error:", error);\n  }\n};\n\n// Axios\nconst { data } = await axios.get(url);\n```\n\n⚡ نصيحة: استخدم try-catch دائماً للتعامل مع الأخطاء',
+  'default':'شكراً على سؤالك! 🤖\n\nبناءً على تحليلي للكود:\n\n1. تأكد من أن الـ syntax صحيح\n2. راجع الـ console للأخطاء\n3. استخدم debugger لتتبع المشكلة\n4. جرّب تقسيم المشكلة لأجزاء صغيرة\n\n💡 نصيحة: اكتب unit tests لتجنب الأخطاء المستقبلية.\n\nهل تحتاج مساعدة أكثر تفصيلاً؟'
+};
+
+function sendCodeQuestion(){
+  const input=document.getElementById('codeMentorInput');
+  const msg=input.value.trim();if(!msg)return;
+  const messages=document.getElementById('codeMentorMessages');
+  messages.innerHTML+=`<div class="chat-msg user">${msg}<span class="msg-time">الآن</span></div>`;
+  input.value='';
+  messages.innerHTML+=`<div class="chat-msg bot" id="codeTyping"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  messages.scrollTop=messages.scrollHeight;
+
+  setTimeout(()=>{
+    const typing=document.getElementById('codeTyping');
+    let response=codeResponses.default;
+    const lower=msg.toLowerCase();
+    if(lower.includes('react')||lower.includes('hook'))response=codeResponses.react;
+    else if(lower.includes('css')||lower.includes('center')||lower.includes('توسيط'))response=codeResponses.css;
+    else if(lower.includes('api')||lower.includes('fetch')||lower.includes('axios'))response=codeResponses.api;
+    
+    typing.innerHTML=response.replace(/\n/g,'<br>').replace(/```(\w*)\n?([\s\S]*?)```/g,'<pre style="background:var(--bg);padding:12px;border-radius:8px;margin:8px 0;font-size:12px;direction:ltr;text-align:left;overflow-x:auto"><code>$2</code></pre>')+'<span class="msg-time">الآن</span>';
+    typing.id='';
+    messages.scrollTop=messages.scrollHeight;
+    state.points+=10;
+  },1500);
+}
+
+function initCodeMentorTopics(){
+  const topics=[
+    {icon:'⚛️',title:'React Hooks',desc:'useState, useEffect, useCallback...'},
+    {icon:'🎨',title:'CSS Tricks',desc:'Flexbox, Grid, Animations...'},
+    {icon:'⚡',title:'APIs & Fetch',desc:'REST, GraphQL, Axios...'},
+    {icon:'📦',title:'Node.js',desc:'Express, MongoDB, JWT...'},
+    {icon:'🧪',title:'Testing',desc:'Jest, React Testing Library...'},
+    {icon:'🚀',title:'Performance',desc:'Lazy loading, Code splitting...'},
+  ];
+  document.getElementById('codeMentorTopics').innerHTML=topics.map(t=>`
+    <div class="flex items-center gap-12" style="padding:12px 0;border-bottom:1px solid var(--border-light);cursor:pointer" onclick="document.getElementById('codeMentorInput').value='أريد مساعدة في ${t.title}';sendCodeQuestion()">
+      <span style="font-size:24px">${t.icon}</span>
+      <div>
+        <h4 class="fs-14 fw-700">${t.title}</h4>
+        <p class="fs-12 clr-muted">${t.desc}</p>
+      </div>
+      <i class="fas fa-chevron-left clr-muted" style="margin-right:auto;margin-left:0"></i>
+    </div>
+  `).join('');
+}
+
+// ===== MOCK INTERVIEWS =====
+const interviewQuestions={
+  technical:[
+    'أخبرني عن تجربتك في تطوير الواجهات الأمامية. ما هي التقنيات التي تتقنها؟',
+    'كيف تتعامل مع مشكلة أداء في تطبيق ويب؟ أعطني مثال عملي.',
+    'اشرح لي كيف تصمم نظام responsive يعمل على جميع الأجهزة.',
+    'ما هو نهجك في كتابة اختبارات للكود؟',
+    'كيف تتعامل مع conflict في Git عند العمل مع فريق؟'
+  ],
+  behavioral:[
+    'أخبرني عن موقف تعاملت فيه مع عميل صعب. كيف حللت المشكلة؟',
+    'كيف تنظم وقتك عند العمل على عدة مشاريع في نفس الوقت؟',
+    'أخبرني عن مرة فشلت في تسليم مشروع في الوقت المحدد. ماذا تعلمت؟',
+    'كيف تتعامل مع التغييرات المفاجئة في متطلبات المشروع؟',
+    'ما هو أكبر تحدٍ واجهته في مسيرتك المهنية وكيف تغلبت عليه؟'
+  ],
+  discovery:[
+    'مرحباً! أنا أبحث عن مصمم لتطبيقنا الجديد. أخبرني عن نفسك.',
+    'ما هي خبرتك في تصميم تطبيقات SaaS؟ هل لديك أمثلة؟',
+    'ميزانيتنا محدودة. كيف يمكنك تقديم أفضل قيمة ضمن هذه الميزانية؟',
+    'نحتاج التسليم خلال 3 أسابيع. هل هذا ممكن؟',
+    'ما هي عملية العمل التي تتبعها من البداية حتى التسليم؟'
+  ]
+};
+
+function startMockInterview(type){
+  state.mockType=type;
+  state.mockQuestionIndex=0;
+  state.mockInterviewActive=true;
+  const chat=document.getElementById('mockInterviewChat');
+  const messages=document.getElementById('mockInterviewMessages');
+  chat.style.display='flex';
+  document.getElementById('interviewScore').style.display='none';
+  
+  const types={technical:'تقنية',behavioral:'سلوكية',discovery:'Discovery Call'};
+  messages.innerHTML=`
+    <div class="chat-msg bot">مرحباً! أنا عميلك المحتمل 👋<br>سنبدأ الآن مقابلة ${types[type]}. أجب بطبيعية كأنك في مقابلة حقيقية.<br><br>جاهز؟ لنبدأ!</div>
+    <div class="chat-msg bot">${interviewQuestions[type][0]}</div>
+  `;
+}
+
+function sendMockAnswer(){
+  const input=document.getElementById('mockInterviewInput');
+  const msg=input.value.trim();if(!msg)return;
+  const messages=document.getElementById('mockInterviewMessages');
+  messages.innerHTML+=`<div class="chat-msg user">${msg}</div>`;
+  input.value='';
+  state.mockQuestionIndex++;
+  
+  if(state.mockQuestionIndex>=interviewQuestions[state.mockType].length){
+    setTimeout(()=>{
+      messages.innerHTML+=`<div class="chat-msg bot">شكراً جزيلاً على وقتك! 🙏 انتهت المقابلة. سأراجع إجاباتك الآن...</div>`;
+      messages.scrollTop=messages.scrollHeight;
+      setTimeout(()=>showInterviewScore(),2000);
+    },1000);
+  } else {
+    messages.innerHTML+=`<div class="chat-msg bot" id="mockTyping"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+    messages.scrollTop=messages.scrollHeight;
+    setTimeout(()=>{
+      const typing=document.getElementById('mockTyping');
+      const feedbacks=['إجابة جيدة! ','ممتاز، ','أفهم، ','شكراً، '];
+      const fb=feedbacks[Math.floor(Math.random()*feedbacks.length)];
+      typing.innerHTML=fb+interviewQuestions[state.mockType][state.mockQuestionIndex];
+      typing.id='';
+      messages.scrollTop=messages.scrollHeight;
+    },1500);
+  }
+}
+
+function showInterviewScore(){
+  const scoreEl=document.getElementById('interviewScore');
+  const score=Math.floor(Math.random()*20)+75;
+  scoreEl.style.display='block';
+  scoreEl.querySelector('#interviewScoreContent').innerHTML=`
+    <div class="grid-4">
+      <div class="text-center"><div class="stat-value clr-primary">${score}/100</div><div class="fs-12 clr-muted mt-8">النتيجة الإجمالية</div></div>
+      <div class="text-center"><div class="stat-value clr-success">${Math.floor(Math.random()*15)+80}%</div><div class="fs-12 clr-muted mt-8">وضوح الإجابات</div></div>
+      <div class="text-center"><div class="stat-value" style="color:#e67e22">${Math.floor(Math.random()*15)+78}%</div><div class="fs-12 clr-muted mt-8">الاحترافية</div></div>
+      <div class="text-center"><div class="stat-value" style="color:#0984e3">${Math.floor(Math.random()*15)+75}%</div><div class="fs-12 clr-muted mt-8">الثقة</div></div>
+    </div>
+    <div class="divider"></div>
+    <h4 class="fs-14 fw-800 mb-8">💡 نصائح للتحسين:</h4>
+    <ul style="padding-right:20px;font-size:13px;color:var(--text-light);line-height:2">
+      <li>حاول تقديم أمثلة عملية محددة أكثر</li>
+      <li>استخدم أرقام ونتائج قابلة للقياس</li>
+      <li>أظهر شخصيتك الفريدة بشكل أكبر</li>
+      <li>اطرح أسئلة على العميل لإظهار اهتمامك</li>
+    </ul>
+  `;
+  state.points+=100;
+  showToast('🎉 أحسنت! كسبت 100 نقطة من المقابلة','success');
+}
+
+// ===== OPPORTUNITIES =====
+const opportunities=[
+  {id:1,title:'تصميم واجهة تطبيق SaaS Dashboard',platform:'upwork',budget:'$800-1,200',skills:['Figma','UI/UX','SaaS'],time:'منذ ساعتين',proposals:5,match:95,type:'Fixed Price'},
+  {id:2,title:'تطوير موقع React.js متجاوب',platform:'upwork',budget:'$1,500-2,000',skills:['React','Next.js','Tailwind'],time:'منذ 3 ساعات',proposals:12,match:88,type:'Fixed Price'},
+  {id:3,title:'تصميم هوية بصرية كاملة لشركة ناشئة',platform:'mostaql',budget:'$300-500',skills:['Branding','Logo','Adobe'],time:'منذ 5 ساعات',proposals:8,match:82,type:'Fixed Price'},
+  {id:4,title:'برمجة تطبيق موبايل Flutter',platform:'freelancer',budget:'$2,000-3,000',skills:['Flutter','Dart','Firebase'],time:'منذ يوم',proposals:15,match:70,type:'Fixed Price'},
+  {id:5,title:'كتابة محتوى تسويقي بالعربية',platform:'khamsat',budget:'$50-100',skills:['Content Writing','SEO','Arabic'],time:'منذ ساعة',proposals:3,match:65,type:'Fixed Price'},
+  {id:6,title:'تصميم UI/UX لتطبيق صحي',platform:'upwork',budget:'$600-900',skills:['Healthcare UX','Figma','Prototyping'],time:'منذ 4 ساعات',proposals:7,match:91,type:'Hourly'},
+  {id:7,title:'تطوير API باستخدام Node.js',platform:'mostaql',budget:'$400-700',skills:['Node.js','Express','MongoDB'],time:'منذ 6 ساعات',proposals:10,match:75,type:'Fixed Price'},
+  {id:8,title:'إنشاء Landing Page احترافية',platform:'khamsat',budget:'$80-150',skills:['HTML','CSS','JavaScript'],time:'منذ ساعتين',proposals:6,match:85,type:'Fixed Price'},
+];
+
+function renderOpportunities(filter='all'){
+  const filtered=filter==='all'?opportunities:opportunities.filter(o=>o.platform===filter);
+  const platformColors={upwork:'#14a800',mostaql:'#2196f3',khamsat:'#ff5722',freelancer:'#0e76a8'};
+  const platformNames={upwork:'Upwork',mostaql:'مستقل',khamsat:'خمسات',freelancer:'Freelancer'};
+  document.getElementById('oppGrid').innerHTML=filtered.map(o=>`
+    <div class="opp-card">
+      <div class="flex justify-between items-center">
+        <span class="opp-platform" style="color:${platformColors[o.platform]}">${platformNames[o.platform]}</span>
+        <span class="tag ${o.match>=90?'tag-success':o.match>=80?'tag-primary':'tag-warning'}">${o.match}% تطابق</span>
+      </div>
+      <div class="opp-title">${o.title}</div>
+      <div class="flex justify-between items-center">
+        <div class="opp-budget">${o.budget}</div>
+        <span class="tag tag-info">${o.type}</span>
+      </div>
+      <div class="opp-skills">${o.skills.map(s=>`<span class="tag tag-primary">${s}</span>`).join('')}</div>
+      <div class="opp-meta">
+        <span><i class="fas fa-clock"></i> ${o.time}</span>
+        <span><i class="fas fa-file-alt"></i> ${o.proposals} عروض</span>
+      </div>
+      <div class="flex gap-8 mt-16">
+        <button class="btn btn-sm btn-primary" style="flex:1" onclick="applyToOpp('${o.title}')"><i class="fas fa-paper-plane"></i> تقدم بالـ AI Pilot</button>
+        <button class="btn btn-sm btn-ghost" onclick="showToast('تم حفظ الفرصة','info')"><i class="fas fa-bookmark"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterOpps(platform){
+  document.querySelectorAll('#page-opportunities .tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderOpportunities(platform);
+}
+function refreshOpps(){showToast('🔄 جاري تحديث الفرص...','info');setTimeout(()=>showToast('✅ تم العثور على 3 فرص جديدة!','success'),2000)}
+function sortOpps(){}
+function applyToOpp(title){
+  document.getElementById('aiJobTitle').value=title;
+  navigateTo('aipilot');
+  showToast('📝 تم تعبئة بيانات الفرصة - أكمل باقي التفاصيل','info');
+}
+
+// ===== PORTFOLIO =====
+function renderPortfolio(){
+  const colors=['linear-gradient(135deg,#6C5CE7,#a29bfe)','linear-gradient(135deg,#00b894,#55efc4)','linear-gradient(135deg,#fdcb6e,#ffeaa7)','linear-gradient(135deg,#74b9ff,#0984e3)','linear-gradient(135deg,#e17055,#fab1a0)'];
+  document.getElementById('portfolioGrid').innerHTML=state.portfolio.map((p,i)=>`
+    <div class="portfolio-item">
+      <div class="portfolio-img" style="background:${colors[i%colors.length]}">
+        <i class="fas ${p.icon}" style="color:rgba(255,255,255,.8)"></i>
+      </div>
+      <div class="portfolio-body">
+        <h4>${p.name}</h4>
+        <p>${p.desc}</p>
+        <div class="flex justify-between items-center mt-8">
+          <span class="tag tag-primary">${p.cat}</span>
+          <button class="btn btn-sm btn-ghost" onclick="removeProject(${p.id})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function addProject(){
+  const name=document.getElementById('projName').value;
+  const desc=document.getElementById('projDesc').value;
+  const cat=document.getElementById('projCategory').value;
+  if(!name){showToast('أدخل اسم المشروع','warning');return}
+  const icons={'تصميم UI/UX':'fa-paint-brush','تطوير ويب':'fa-code','تطوير تطبيقات':'fa-mobile-alt','كتابة محتوى':'fa-pen'};
+  state.portfolio.push({id:Date.now(),name,desc:desc||'مشروع جديد',cat,icon:icons[cat]||'fa-project-diagram'});
+  renderPortfolio();
+  closeModal('addProjectModal');
+  showToast('✅ تم إضافة المشروع! +50 نقاط','success');
+  state.points+=50;
+}
+function removeProject(id){
+  state.portfolio=state.portfolio.filter(p=>p.id!==id);
+  renderPortfolio();
+  showToast('تم حذف المشروع','info');
+}
+function previewPortfolio(){showToast('🔗 تم إنشاء رابط البورتفوليو!','success')}
+
+// ===== MARKETPLACE =====
+function initMarketplace(){
+  const gigs=[
+    {title:'تصميم واجهة تطبيق تعليمي',cat:'design',budget:'$400',seller:'أحمد خالد',rating:4.8,avatar:'أ',color:'#6C5CE7'},
+    {title:'تطوير Backend بـ Node.js',cat:'web',budget:'$600',seller:'محمد سعيد',rating:4.9,avatar:'م',color:'#00b894'},
+    {title:'كتابة 10 مقالات SEO',cat:'writing',budget:'$200',seller:'فاطمة علي',rating:4.7,avatar:'ف',color:'#e17055'},
+    {title:'تطبيق Flutter للمتاجر',cat:'mobile',budget:'$1,200',seller:'عمر حسن',rating:5.0,avatar:'ع',color:'#0984e3'},
+    {title:'تصميم هوية بصرية',cat:'design',budget:'$350',seller:'رنا أحمد',rating:4.6,avatar:'ر',color:'#fdcb6e'},
+    {title:'موقع WordPress مخصص',cat:'web',budget:'$300',seller:'يوسف محمد',rating:4.8,avatar:'ي',color:'#a29bfe'},
+  ];
+  window._marketGigs=gigs;
+  renderMarket('all');
+}
+function renderMarket(filter){
+  const gigs=filter==='all'?window._marketGigs:window._marketGigs.filter(g=>g.cat===filter);
+  document.getElementById('marketGrid').innerHTML=gigs.map(g=>`
+    <div class="card">
+      <h4 class="fs-15 fw-800 mb-8">${g.title}</h4>
+      <div class="flex items-center gap-8 mb-12">
+        <div style="width:32px;height:32px;border-radius:8px;background:${g.color};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px">${g.avatar}</div>
+        <div>
+          <div class="fs-13 fw-700">${g.seller}</div>
+          <div class="fs-11 clr-muted">⭐ ${g.rating}</div>
+        </div>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="fs-18 fw-800 clr-primary">${g.budget}</span>
+        <button class="btn btn-sm btn-primary" onclick="showToast('تم إرسال طلب التعاون!','success')">تعاون</button>
+      </div>
+    </div>
+  `).join('');
+}
+function filterMarket(cat){
+  document.querySelectorAll('#page-marketplace .tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderMarket(cat);
+}
+
+// ===== GROWTH FUND =====
+function initGrowthFund(){
+  // Leaderboard
+  const leaders=[
+    {name:'سارة محمد',spec:'Full Stack',score:4820,color:'#e17055'},
+    {name:'أحمد خالد',spec:'UI/UX Design',score:4350,color:'#0984e3'},
+    {name:'نور أحمد',spec:'UI/UX Design',score:2450,color:'#6C5CE7'},
+    {name:'محمد سعيد',spec:'Backend Dev',score:2100,color:'#00b894'},
+    {name:'فاطمة علي',spec:'Content Writer',score:1890,color:'#fdcb6e'},
+  ];
+  document.getElementById('leaderboard').innerHTML=leaders.map((l,i)=>`
+    <div class="leader-item">
+      <div class="leader-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i+1}</div>
+      <div class="leader-avatar" style="background:${l.color}">${l.name[0]}</div>
+      <div class="leader-info">
+        <h4>${l.name}</h4>
+        <span>${l.spec}</span>
+      </div>
+      <div class="leader-score">${l.score.toLocaleString()}</div>
+    </div>
+  `).join('');
+
+  // Rewards
+  const rewards=[
+    {icon:'🎫',title:'10 Upwork Connects',points:500,available:true},
+    {icon:'⭐',title:'Freelancer Plus - شهر',points:2000,available:true},
+    {icon:'📚',title:'كورس Udemy مجاني',points:1000,available:true},
+    {icon:'🏢',title:'يوم مجاني - Tech Space',points:1500,available:true},
+    {icon:'🎓',title:'شهادة Freelance Ready',points:3000,available:false},
+    {icon:'🚀',title:'Boost بروفايلك 7 أيام',points:2500,available:false},
+  ];
+  document.getElementById('rewardsList').innerHTML=rewards.map(r=>`
+    <div class="flex items-center gap-12" style="padding:14px 0;border-bottom:1px solid var(--border-light)">
+      <span style="font-size:28px">${r.icon}</span>
+      <div style="flex:1">
+        <h4 class="fs-14 fw-700">${r.title}</h4>
+        <span class="fs-12 clr-muted">${r.points.toLocaleString()} نقطة</span>
+      </div>
+      <button class="btn btn-sm ${r.available&&state.points>=r.points?'btn-primary':'btn-ghost'}" 
+        ${r.available&&state.points>=r.points?`onclick="redeemReward('${r.title}',${r.points})"`:'disabled'}>
+        ${state.points>=r.points?'استبدال':'غير متاح'}
+      </button>
+    </div>
+  `).join('');
+
+  // Earn Points
+  const earnMethods=[
+    {icon:'fa-paper-plane',title:'أرسل بروبوزال',points:'+20',desc:'لكل بروبوزال مُرسل'},
+    {icon:'fa-trophy',title:'فز بمشروع',points:'+200',desc:'عند قبول عرضك'},
+    {icon:'fa-star',title:'تقييم 5 نجوم',points:'+100',desc:'من عميل راضي'},
+    {icon:'fa-palette',title:'أضف مشروع للبورتفوليو',points:'+50',desc:'لكل مشروع جديد'},
+    {icon:'fa-user-tie',title:'أكمل Mock Interview',points:'+100',desc:'تدريب على المقابلات'},
+    {icon:'fa-fire',title:'سلسلة نشاط يومية',points:'+30/يوم',desc:'ادخل المنصة كل يوم'},
+    {icon:'fa-users',title:'أضف عضو للفريق',points:'+150',desc:'وسّع Mini-Agency'},
+    {icon:'fa-graduation-cap',title:'أكمل Onboarding',points:'+500',desc:'انهِ برنامج 7 أيام'},
+  ];
+  document.getElementById('earnPointsList').innerHTML=`<div class="grid-4">${earnMethods.map(m=>`
+    <div class="flex items-center gap-12" style="padding:14px;background:var(--bg);border-radius:var(--radius-sm)">
+      <div class="card-icon" style="background:var(--primary-bg);color:var(--primary);width:38px;height:38px;font-size:16px"><i class="fas ${m.icon}"></i></div>
+      <div>
+        <div class="fs-13 fw-700">${m.title}</div>
+        <div class="fs-11 clr-muted">${m.desc}</div>
+      </div>
+      <span class="tag tag-success" style="margin-right:auto;margin-left:0">${m.points}</span>
+    </div>
+  `).join('')}</div>`;
+}
+function redeemReward(title,points){
+  state.points-=points;
+  showToast(`🎉 تم استبدال: ${title}`,'success');
+  initGrowthFund();
+}
+
+// ===== MINI AGENCY =====
+function renderTeamMembers(){
+  document.getElementById('teamMembers').innerHTML=state.teamMembers.map(m=>`
+    <div class="flex items-center gap-12" style="padding:12px 0;border-bottom:1px solid var(--border-light)">
+      <div style="width:40px;height:40px;border-radius:10px;background:${m.color};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px">${m.initials}</div>
+      <div style="flex:1">
+        <h4 class="fs-14 fw-700">${m.name}</h4>
+        <span class="fs-12 clr-muted">${m.role}</span>
+      </div>
+      <span class="tag tag-success">متصل</span>
+    </div>
+  `).join('');
+}
+
+function renderKanban(){
+  const cols={todo:{title:'📋 للتنفيذ',items:state.kanban.todo},progress:{title:'⚡ قيد التنفيذ',items:state.kanban.progress},review:{title:'🔍 مراجعة',items:state.kanban.review},done:{title:'✅ مكتمل',items:state.kanban.done}};
+  document.getElementById('kanbanBoard').innerHTML=Object.entries(cols).map(([key,col])=>`
+    <div class="kanban-col">
+      <div class="kanban-col-title">${col.title} <span class="count">${col.items.length}</span></div>
+      ${col.items.map(item=>`
+        <div class="kanban-card">
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function addTeamMember(){
+  const name=document.getElementById('memberName').value;
+  const role=document.getElementById('memberRole').value;
+  if(!name){showToast('أدخل اسم العضو','warning');return}
+  const colors=['#6C5CE7','#00b894','#e17055','#0984e3','#fdcb6e'];
+  state.teamMembers.push({id:Date.now(),name,role,color:colors[state.teamMembers.length%colors.length],initials:name[0]});
+  renderTeamMembers();
+  closeModal('addMemberModal');
+  showToast(`✅ تم إضافة ${name} للفريق! +150 نقاط`,'success');
+  state.points+=150;
+}
+
+function addKanbanTask(){
+  const title=prompt('عنوان المهمة:');
+  if(title){
+    state.kanban.todo.push({title,desc:'مهمة جديدة'});
+    renderKanban();
+    showToast('✅ تم إضافة المهمة','success');
+  }
+}
+
+function sendTeamMessage(){
+  const input=document.getElementById('teamChatInput');
+  const msg=input.value.trim();if(!msg)return;
+  const messages=document.getElementById('teamChatMessages');
+  messages.innerHTML+=`<div class="chat-msg user">${msg}<span class="msg-time">نور أحمد • الآن</span></div>`;
+  input.value='';
+  messages.scrollTop=messages.scrollHeight;
+}
+
+// ===== COMMUNITY =====
+function initCommunity(){
+  const channels=[
+    {name:'# عام',active:true,unread:3},
+    {name:'# frontend',active:false,unread:0},
+    {name:'# backend',active:false,unread:1},
+    {name:'# ui-ux',active:false,unread:5},
+    {name:'# فرص-عمل',active:false,unread:2},
+    {name:'# مشاريع-مشتركة',active:false,unread:0},
+    {name:'# نصائح-وخبرات',active:false,unread:0},
+  ];
+  document.getElementById('communityChannels').innerHTML=channels.map(c=>`
+    <div class="flex items-center justify-between" style="padding:10px 12px;border-radius:var(--radius-xs);cursor:pointer;${c.active?'background:var(--primary-bg)':''}" 
+      onclick="selectChannel('${c.name}',this)">
+      <span class="fs-14 ${c.active?'fw-700 clr-primary':'clr-muted'}">${c.name}</span>
+      ${c.unread?`<span class="badge" style="background:var(--danger);color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">${c.unread}</span>`:''}
+    </div>
+  `).join('');
+
+  const officeHours=[
+    {title:'Office Hour - UI/UX',csm:'أ. سارة',time:'الأحد 7:00 مساءً',icon:'🎨'},
+    {title:'Office Hour - Development',csm:'أ. محمد',time:'الثلاثاء 8:00 مساءً',icon:'💻'},
+    {title:'Office Hour - Freelancing Tips',csm:'أ. أحمد',time:'الخميس 6:00 مساءً',icon:'💡'},
+  ];
+  document.getElementById('officeHours').innerHTML=officeHours.map(o=>`
+    <div class="flex items-center gap-12" style="padding:12px 0;border-bottom:1px solid var(--border-light)">
+      <span style="font-size:28px">${o.icon}</span>
+      <div style="flex:1">
+        <h4 class="fs-14 fw-700">${o.title}</h4>
+        <span class="fs-12 clr-muted">${o.csm} • ${o.time}</span>
+      </div>
+      <button class="btn btn-sm btn-outline" onclick="showToast('تم التسجيل في الجلسة!','success')">سجّل</button>
+    </div>
+  `).join('');
+}
+function selectChannel(name,el){
+  document.querySelectorAll('#communityChannels > div').forEach(d=>{d.style.background='';d.querySelector('span').className='fs-14 clr-muted'});
+  el.style.background='var(--primary-bg)';
+  el.querySelector('span').className='fs-14 fw-700 clr-primary';
+  document.getElementById('currentChannelName').textContent=name;
+}
+function sendCommunityMsg(){
+  const input=document.getElementById('communityInput');
+  const msg=input.value.trim();if(!msg)return;
+  const messages=document.getElementById('communityMessages');
+  messages.innerHTML+=`<div class="chat-msg user">${msg}<span class="msg-time">نور أحمد • الآن</span></div>`;
+  input.value='';
+  messages.scrollTop=messages.scrollHeight;
+  
+  // Simulate reply
+  setTimeout(()=>{
+    const replies=['رأي ممتاز! 👏','أوافقك الرأي','شكراً للمشاركة! 💜','نقطة مهمة جداً'];
+    const names=['سارة','أحمد','محمد','فاطمة'];
+    messages.innerHTML+=`<div class="chat-msg bot">${replies[Math.floor(Math.random()*replies.length)]}<span class="msg-time">${names[Math.floor(Math.random()*names.length)]} • الآن</span></div>`;
+    messages.scrollTop=messages.scrollHeight;
+  },2000);
+}
+
+// ===== QBR DASHBOARD =====
+function initQBR(){
+  const ctx3=document.getElementById('revenueChart');
+  if(ctx3){
+    new Chart(ctx3,{
+      type:'bar',
+      data:{
+        labels:['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+        datasets:[{label:'الأرباح ($)',data:[350,520,680,890,1100,710],backgroundColor:['rgba(108,92,231,.2)','rgba(108,92,231,.3)','rgba(108,92,231,.4)','rgba(108,92,231,.5)','rgba(108,92,231,.7)','rgba(108,92,231,.6)'],borderColor:'#6C5CE7',borderWidth:2,borderRadius:8}]
+      },
+      options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{family:'Cairo'},callback:v=>'$'+v}},x:{grid:{display:false},ticks:{font:{family:'Cairo'}}}}}
+    });
+  }
+
+  // SMART Goals
+  const goals=[
+    {title:'زيادة الأرباح 40%',desc:'الوصول إلى $6,000 في الربع القادم',progress:65,status:'قيد التنفيذ'},
+    {title:'رفع JSS إلى 95%',desc:'تحسين جودة التسليم ورضا العملاء',progress:80,status:'في المسار'},
+    {title:'إكمال 12 مشروع',desc:'متوسط 4 مشاريع شهرياً',progress:50,status:'متأخر قليلاً'},
+    {title:'بناء Mini-Agency من 5 أعضاء',desc:'توسيع الفريق واستقبال مشاريع أكبر',progress:60,status:'قيد التنفيذ'},
+  ];
+  document.getElementById('smartGoals').innerHTML=goals.map(g=>`
+    <div class="mb-16">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h4 class="fs-14 fw-700">${g.title}</h4>
+          <p class="fs-12 clr-muted">${g.desc}</p>
+        </div>
+        <span class="tag ${g.progress>=75?'tag-success':g.progress>=50?'tag-warning':'tag-danger'}">${g.status}</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" style="width:${g.progress}%;background:${g.progress>=75?'var(--success)':g.progress>=50?'var(--accent)':'var(--danger)'}"></div>
+      </div>
+      <span class="fs-11 clr-muted">${g.progress}% مكتمل</span>
+    </div>
+  `).join('');
+
+  // QBR Summary
+  document.getElementById('qbrSummary').innerHTML=`
+    <div class="grid-2 mt-16">
+      <div>
+        <h4 class="fs-14 fw-800 mb-12">✅ الإنجازات الرئيسية:</h4>
+        <ul style="padding-right:20px;font-size:13px;line-height:2.2;color:var(--text-light)">
+          <li>زيادة الأرباح بنسبة 32% مقارنة بالربع السابق</li>
+          <li>رفع Health Score من 58 إلى 78 نقطة</li>
+          <li>إكمال 8 مشاريع بتقييم 4.9 نجوم</li>
+          <li>انضمام 3 أعضاء جدد لفريق Mini-Agency</li>
+          <li>إرسال 45 بروبوزال بمعدل نجاح 18%</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="fs-14 fw-800 mb-12">🎯 خطة الربع القادم:</h4>
+        <ul style="padding-right:20px;font-size:13px;line-height:2.2;color:var(--text-light)">
+          <li>استهداف مشاريع $1000+ لزيادة متوسط قيمة المشروع</li>
+          <li>إكمال شهادة Freelance Ready</li>
+          <li>بناء وكالة مصغرة من 5 أعضاء</li>
+          <li>تحسين معدل التحويل إلى 25%</li>
+          <li>الوصول إلى Top Rated على Upwork</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
+function exportQBR(){showToast('📄 جاري تصدير تقرير QBR...','info');setTimeout(()=>showToast('✅ تم تصدير التقرير بنجاح!','success'),2000)}
+
+// ===== SETTINGS =====
+function saveSettings(){showToast('✅ تم حفظ الإعدادات بنجاح','success')}
+
+// ===== THEME TOGGLE =====
+let darkMode=false;
+function toggleTheme(){
+  darkMode=!darkMode;
+  const icon=document.getElementById('themeIcon');
+  if(darkMode){
+    document.documentElement.style.setProperty('--bg','#0f172a');
+    document.documentElement.style.setProperty('--bg-card','#1e293b');
+    document.documentElement.style.setProperty('--bg-sidebar','#1e293b');
+    document.documentElement.style.setProperty('--text','#e2e8f0');
+    document.documentElement.style.setProperty('--text-light','#94a3b8');
+    document.documentElement.style.setProperty('--text-muted','#64748b');
+    document.documentElement.style.setProperty('--border','#334155');
+    document.documentElement.style.setProperty('--border-light','#1e293b');
+    icon.className='fas fa-sun';
+  } else {
+    document.documentElement.style.setProperty('--bg','#f5f6fa');
+    document.documentElement.style.setProperty('--bg-card','#ffffff');
+    document.documentElement.style.setProperty('--bg-sidebar','#ffffff');
+    document.documentElement.style.setProperty('--text','#2d3436');
+    document.documentElement.style.setProperty('--text-light','#636e72');
+    document.documentElement.style.setProperty('--text-muted','#b2bec3');
+    document.documentElement.style.setProperty('--border','#e9ecef');
+    document.documentElement.style.setProperty('--border-light','#f1f3f5');
+    icon.className='fas fa-moon';
+  }
+}
+
+// ===== SEARCH =====
+function handleSearch(val){
+  if(!val)return;
+  // Simple search simulation
+}
+
+// ===== INIT =====
+function init(){
+  initDashboard();
+  initHealthScore();
+  initOnboarding();
+  initTemplates();
+  renderProposalHistory();
+  initCodeMentorTopics();
+  renderOpportunities();
+  renderPortfolio();
+  initMarketplace();
+  initGrowthFund();
+  renderTeamMembers();
+  renderKanban();
+  initCommunity();
+  initQBR();
+  renderNotifications();
+}
+
+// Run on load
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
